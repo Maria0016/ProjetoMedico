@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterar médico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="pagina pagina-form">
+
+        <h1>Gerenciador de médicos</h1>
+
+        <main class="form-box">
+
+            <h2 id="titulo">Alterar médico</h2>
+
+            <form id="formMedico">
+
+                <div class="linha-form">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome">
+                </div>
+
+                <div class="linha-form">
+                    <label for="crm">CRM</label>
+                    <input type="text" id="crm">
+                </div>
+
+                <div class="linha-form">
+                    <label for="especialidade">Especialidade</label>
+                    <input type="text" id="especialidade">
+                </div>
+
+                <div class="linha-form radio-area">
+                    <label>Cadastro ativado</label>
+
+                    <div class="radios">
+                        <label>
+                            <input type="radio" name="ativo" value="true" id="ativoSim">
+                            Sim
+                        </label>
+
+                        <label>
+                            <input type="radio" name="ativo" value="false" id="ativoNao">
+                            Não
+                        </label>
+                    </div>
+                </div>
+
+                <label class="label-observacoes" for="observacoes">
+                    Observações
+                </label>
+
+                <textarea id="observacoes"></textarea>
+
+                <p id="mensagem-erro"></p>
+
+                <div class="area-botoes-form">
+                    <button type="submit" class="btn azul btn-salvar">
+                        Salvar
+                    </button>
+
+                    <button type="button" class="btn cinza btn-voltar" onclick="window.location.href='index.html'">
+                        Voltar
+                    </button>
+                </div>
+
+            </form>
+
+        </main>
+
+        <footer>
+            Maria Clara Santos Silva / Giovanna Bonifacio Bizarri / TADS 3B Noturno / 2026
+            <br>
+            Usou IA: SIM - ChatGPT para auxílio no HTML, CSS e JavaScript
+        </footer>
+
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:8080/medicos";
+
+        const parametros = new URLSearchParams(window.location.search);
+        const id = parametros.get("id");
+
+        document.getElementById("titulo").innerText = "Alterar médico - ID " + id;
+
+        async function carregarMedico() {
+            const resposta = await fetch(`${API_URL}/${id}`);
+
+            if (!resposta.ok) {
+                document.getElementById("mensagem-erro").innerText =
+                    "Erro ao carregar médico.";
+                return;
+            }
+
+            const medico = await resposta.json();
+
+            document.getElementById("nome").value = medico.nome;
+            document.getElementById("crm").value = medico.crm;
+            document.getElementById("especialidade").value = medico.especialidade;
+            document.getElementById("observacoes").value = medico.observacoes || "";
+
+            if (medico.ativo) {
+                document.getElementById("ativoSim").checked = true;
+            } else {
+                document.getElementById("ativoNao").checked = true;
+            }
+        }
+
+        document.getElementById("formMedico").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const medico = {
+                nome: document.getElementById("nome").value,
+                crm: document.getElementById("crm").value,
+                especialidade: document.getElementById("especialidade").value,
+                observacoes: document.getElementById("observacoes").value,
+                ativo: document.querySelector('input[name="ativo"]:checked').value === "true"
+            };
+
+            const resposta = await fetch(`${API_URL}/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(medico)
+            });
+
+            if (resposta.ok) {
+                alert("Médico alterado com sucesso!");
+                window.location.href = "index.html";
+            } else {
+                document.getElementById("mensagem-erro").innerText =
+                    "Erro ao alterar médico.";
+            }
+        });
+
+        carregarMedico();
+    </script>
+
+</body>
+
+</html>

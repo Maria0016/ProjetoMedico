@@ -1,0 +1,226 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
+}
+
+.pagina {
+    width: 605px;
+    min-height: 520px;
+    margin: 0 auto;
+    background-color: #f4f4f4;
+    border: 2px solid #2f4053;
+    position: relative;
+    padding-bottom: 110px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: normal;
+    margin: 10px 0 12px 0;
+}
+
+.conteudo {
+    padding: 0 28px 30px 28px;
+}
+
+.card-medico {
+    border: 2px solid #3b5874;
+    background-color: white;
+    min-height: 118px;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+}
+
+.info-medico h2 {
+    margin: 0 0 4px 0;
+    font-size: 21px;
+}
+
+.info-medico p {
+    margin: 4px 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.botoes-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 7px;
+}
+
+.btn {
+    border: 1px solid #1f4e79;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 6px 20px;
+    display: inline-block;
+}
+
+.azul {
+    background-color: #5b9bd5;
+}
+
+.vermelho {
+    background-color: #c00000;
+    border-color: #8b0000;
+}
+
+.cinza {
+    background-color: #777;
+    border-color: #555;
+}
+
+.grande {
+    width: 255px;
+}
+
+.botoes-baixo {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.badge-desativado {
+    position: absolute;
+    right: 160px;
+    top: 25px;
+    background-color: #ed7d31;
+    color: white;
+    border: 2px solid #9e4b12;
+    padding: 5px 20px;
+    font-size: 16px;
+}
+
+.vazio {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 40px;
+}
+
+.erro,
+#mensagem-erro {
+    color: red;
+    text-align: center;
+    font-weight: bold;
+}
+
+footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: #9e9e9e;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    padding: 15px;
+    border-top: 2px solid #3b5874;
+}
+
+.pagina-form {
+    width: 493px;
+    min-height: 650px;
+}
+
+.pagina-form h1 {
+    font-size: 23px;
+    margin-top: 8px;
+}
+
+.form-box {
+    width: 438px;
+    margin: 0 auto;
+    border: 1px solid #3b5874;
+    background-color: white;
+    padding: 8px 18px 25px 18px;
+}
+
+.form-box h2 {
+    margin: 0 0 16px 0;
+    font-size: 20px;
+}
+
+.linha-form {
+    display: flex;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.linha-form label {
+    width: 150px;
+    font-size: 14px;
+}
+
+input[type="text"] {
+    width: 255px;
+    height: 34px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 14px;
+    padding: 5px;
+    background-color: white;
+}
+
+.radio-area {
+    margin-top: 4px;
+}
+
+.radios {
+    display: flex;
+    gap: 45px;
+}
+
+.radios label {
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+}
+
+.label-observacoes {
+    display: block;
+    margin-bottom: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    border: 1px solid black;
+    border-radius: 10px;
+    resize: none;
+    padding: 8px;
+}
+
+.area-botoes-form {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.btn-salvar {
+    width: 140px;
+    height: 42px;
+    margin-right: 10px;
+}
+
+.btn-voltar {
+    width: 100px;
+    height: 42px;
+}

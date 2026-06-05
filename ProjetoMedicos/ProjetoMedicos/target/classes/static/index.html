@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciador de médicos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="pagina">
+
+    <h1>Gerenciador de médicos</h1>
+
+    <main class="conteudo">
+      <div id="lista-medicos"></div>
+
+      <div class="botoes-baixo">
+        <a href="cadastro.html" class="btn azul grande">
+          Incluir novo médico
+        </a>
+      </div>
+    </main>
+
+    <footer>
+      Maria Clara Santos Silva / Giovanna Bonifacio Bizarri / TADS 3B Noturno / 2026
+      <br>
+      Usou IA: SIM - ChatGPT para auxílio no HTML, CSS e JavaScript
+    </footer>
+
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:8080/medicos";
+
+    async function carregarMedicos() {
+      try {
+        const resposta = await fetch(API_URL);
+        const medicos = await resposta.json();
+
+        const lista = document.getElementById("lista-medicos");
+        lista.innerHTML = "";
+
+        if (medicos.length === 0) {
+          lista.innerHTML = "<p class='vazio'>Nenhum médico cadastrado.</p>";
+          return;
+        }
+
+        medicos.forEach(medico => {
+          lista.innerHTML += `
+                <div class="card-medico">
+                    <div class="info-medico">
+                        <h2>${medico.nome}</h2>
+                        <p><strong>CRM:</strong> ${medico.crm}</p>
+                        <p><strong>Especialidade:</strong> ${medico.especialidade}</p>
+                    </div>
+
+                    ${!medico.ativo
+              ? `<span class="badge-desativado">DESATIVADO</span>`
+              : ""
+            }
+
+                    <div class="botoes-card">
+                        <button class="btn azul" onclick="editar(${medico.id})">
+                            Alterar
+                        </button>
+
+                        <button class="btn vermelho" onclick="excluirMedico(${medico.id})">
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+      } catch (erro) {
+        document.getElementById("lista-medicos").innerHTML =
+          "<p class='erro'>Erro ao carregar médicos.</p>";
+      }
+    }
+
+    function editar(id) {
+      window.location.href = "editar.html?id=" + id;
+    }
+
+    async function excluirMedico(id) {
+      if (!confirm("Deseja excluir o médico ID " + id + "?")) {
+        return;
+      }
+
+      const resposta = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+      });
+
+      if (resposta.ok) {
+        alert("Médico excluído com sucesso!");
+        carregarMedicos();
+      } else {
+        alert("Erro ao excluir médico.");
+      }
+    }
+
+    carregarMedicos();
+  </script>
+
+</body>
+
+</html>
